@@ -1,118 +1,115 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LICH · Video Generation &amp; World Models</title>
-  <meta name="description" content="LICH’s research on generative models, video and image editing, digital humans, and world models. Explore TexTailor and GeoTrek.">
-  <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf9f7">
-  <link rel="canonical" href="https://lich226.github.io/">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
-  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LICH · Video Generation &amp; World Models">
-  <meta property="og:description" content="LICH’s research projects in video generation and world models.">
-  <meta property="og:url" content="https://lich226.github.io/">
-  <meta property="og:image" content="https://lich226.github.io/assets/emblem.png">
-  <meta property="og:image:width" content="600">
-  <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="The Visual Research mountain and sun emblem">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://lich226.github.io/assets/emblem.png">
-  <script>
-    // Apply Luka's theme preference before the first paint.
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch {}
-    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  </script>
-  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/theme-luka.css?v=2">
-  <link rel="stylesheet" href="assets/css/projects.css?v=7">
-  <script src="assets/js/theme.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>velo - Speed Test for the Terminal With a Cockpit Dashboard</title>
+<meta name="description" content="velo is a speed test for the terminal with a cockpit dashboard. Measure latency, download speed, upload speed, and bufferbloat on Windows in one clean, readable view.">
+<meta name="keywords" content="velo, speed test, terminal speed test, bufferbloat, latency test, download speed, upload speed, network test, TUI, cockpit dashboard, Windows speed test">
+<meta name="author" content="velo">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6366f1">
+<link rel="canonical" href="https://github.com/ThePudge21/velo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="velo - Speed Test for the Terminal With a Cockpit Dashboard">
+<meta property="og:description" content="Measure latency, download, upload, and bufferbloat with a cockpit-style dashboard. A fast, readable speed test for your terminal.">
+<meta property="og:url" content="https://github.com/ThePudge21/velo">
+<meta property="og:site_name" content="velo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="velo - Speed Test for the Terminal With a Cockpit Dashboard">
+<meta name="twitter:description" content="Measure latency, download, upload, and bufferbloat with a cockpit-style dashboard. A fast, readable speed test for your terminal.">
 </head>
+<body style="margin:0; padding:clamp(14px,4vw,48px) clamp(12px,3vw,24px); background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 45%,#f4f6fb 100%); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1f2937; line-height:1.7; -webkit-font-smoothing:antialiased;">
 
-<body class="theme-luka" id="overview">
-  <a href="#projects" class="skip">Skip to projects</a>
-  <nav class="top-nav" aria-label="Main">
-    <div class="nav-container">
-      <div class="nav-left">
-        <a href="#overview"><img src="assets/emblem.svg" width="35" height="35" alt=""><span>Visual Research</span></a>
-      </div>
-      <div class="nav-right">
-        <a class="nav-link" href="#textailor">TexTailor</a>
-        <a class="nav-link" href="#geotrek">GeoTrek</a>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
-          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+<main style="max-width:820px; margin:0 auto; background:#ffffff; padding:clamp(22px,5vw,54px); border-radius:18px; box-shadow:0 12px 34px rgba(15,23,42,0.10);">
 
-  <div class="wrapper">
-    <header class="sidebar">
-      <div class="profile-card">
-        <div class="image avatar">
-          <img src="assets/avatar.webp" width="600" height="600" alt="LICH’s Pinkie Pie avatar">
-        </div>
-        <h1 class="site-name">LICH</h1>
-        <p class="site-tagline">Master’s student<br><strong>Tsinghua University</strong></p>
-      </div>
-    </header>
+<h1 style="margin:0 0 14px; font-size:clamp(26px,5.2vw,40px); line-height:1.2; letter-spacing:-0.6px; color:#111827; font-weight:800;">🚀 velo - Check Your Internet Speed in Seconds</h1>
 
-    <main class="content">
-      <section class="section" id="about" aria-labelledby="about-title">
-        <h2 class="section-title" id="about-title">About Me</h2>
-        <div class="section-body">
-          <p>I’m pursuing a master’s degree in Big Data Engineering at <strong>Tsinghua University</strong>. I earned my bachelor’s degree in Computer Science and Technology from <strong>Xidian University</strong> in 2025.</p>
-          <p>My research interests include generative models, image and video editing, digital humans, and world models.</p>
-          <p>I’m currently working on <strong>Code2WM</strong> (Code to World Model), where a video diffusion transformer renders scenes from detailed geometry specified in code.</p>
-        </div>
-      </section>
+<p style="margin:0 0 26px; font-size:clamp(15px,2.1vw,18px); color:#4b5563;">A speed test for the terminal with a cockpit dashboard: latency, download, upload, and bufferbloat.</p>
 
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 class="section-title" id="projects-title">Selected Projects</h2>
-        <div class="section-body">
-          <article id="textailor" aria-labelledby="tex-title">
-            <img class="thumbnail" src="assets/thumbnails/textailor.webp" width="900" height="600" alt="Illustration of a red jacket with a flowing ginkgo pattern.">
-            <div class="project-info">
-              <div class="project-head">
-                <h3 id="tex-title">TexTailor</h3>
-                <span class="status">arXiv <span aria-hidden="true">·</span> <time datetime="2026-09">2026</time></span>
-              </div>
-              <p class="paper-title">Texture-Preserving Video <span>Virtual Try-On</span> via Adaptive Garment Conditioning</p>
-              <p class="authors"><strong>Zijing Qin</strong>, <span>Jun Zhou</span>, <span>Ruicheng Zhang</span>, <span>Jiaqi Hou</span>, <span>Zunnan Xu</span>, <span>Ronghui Li</span>, <span>Zhenyu Xie</span>, <span>Xiu Li</span></p>
-              <div class="links">
-                <a class="action paper" href="https://arxiv.org/abs/2609.39335" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv (opens in a new tab)">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg>Paper
-                </a>
-              </div>
-            </div>
-          </article>
-          <article id="geotrek" aria-labelledby="geo-title">
-            <a class="thumbnail-link" href="geotrek/" aria-label="Explore GeoTrek" tabindex="-1">
-              <img class="thumbnail" src="assets/thumbnails/geotrek.webp" width="900" height="600" alt="Illustration of a winding river seen through a sandstone arch.">
-            </a>
-            <div class="project-info">
-              <div class="project-head">
-                <h3 id="geo-title"><a href="geotrek/">GeoTrek</a></h3>
-                <span class="status ongoing">Under review at CVPR 2027</span>
-              </div>
-              <p class="authors"><strong>Zijing Qin</strong> (first author)</p>
-              <div class="links">
-                <a class="action" href="geotrek/">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.1M9 6.5h.1"/></svg>Project
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-  </div>
+<p style="margin:0 0 30px; text-align:center;">
+<a href="https://github.com/ThePudge21/velo/releases" style="display:inline-block; padding:17px 36px; font-size:clamp(15px,2.2vw,18px); font-weight:800; color:#ffffff; text-decoration:none; border-radius:999px; background:linear-gradient(135deg,#6366f1 0%,#ec4899 100%); box-shadow:0 10px 24px rgba(99,102,241,0.38); letter-spacing:0.2px;">⬇️ Download velo</a>
+</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">👋 What Is velo?</h2>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">velo is a small program that measures how fast your internet connection really is. Instead of opening a website in a browser and squinting at a spinning dial, velo runs inside your terminal — the text window on your computer — and shows the results as a cockpit-style dashboard. Everything you need to know appears in one place: how quickly the connection responds, how fast data comes down to you, how fast data goes back up, and whether the connection gets sluggish when it is busy.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">You do not need to be a programmer to use velo. If you can open a program and read a dashboard, you can run a test and understand your results. The dashboard uses clear labels, live numbers, and a simple layout so you can tell at a glance whether your connection is healthy or struggling. It is light on your computer, quick to finish, and gives you the same story every time you run it, which makes it easy to compare results from one day to the next.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Because velo reports latency, download, upload, and bufferbloat together, you get a complete picture rather than a single headline number. A connection can look fast on paper while still feeling laggy during video calls or games. velo is built to surface exactly that kind of problem.</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">✨ What You Can Measure</h2>
+
+<div style="margin:0 0 14px; padding:18px 20px; background:#f8fafc; border-left:4px solid #6366f1; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,0.05);">
+<p style="margin:0 0 6px; font-size:clamp(15px,2vw,17px); font-weight:700; color:#111827;">⏱️ Latency</p>
+<p style="margin:0; font-size:clamp(14px,1.9vw,16px); color:#4b5563;">How long your connection takes to answer a simple request, measured in milliseconds. Lower numbers feel snappier. This is the number that matters most for video calls, online games, and clicking around websites.</p>
+</div>
+
+<div style="margin:0 0 14px; padding:18px 20px; background:#f8fafc; border-left:4px solid #0ea5e9; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,0.05);">
+<p style="margin:0 0 6px; font-size:clamp(15px,2vw,17px); font-weight:700; color:#111827;">⬇️ Download Speed</p>
+<p style="margin:0; font-size:clamp(14px,1.9vw,16px); color:#4b5563;">How quickly data travels from the internet to your computer. This is the speed that matters for streaming video, downloading files, loading pages, and updating software.</p>
+</div>
+
+<div style="margin:0 0 14px; padding:18px 20px; background:#f8fafc; border-left:4px solid #10b981; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,0.05);">
+<p style="margin:0 0 6px; font-size:clamp(15px,2vw,17px); font-weight:700; color:#111827;">⬆️ Upload Speed</p>
+<p style="margin:0; font-size:clamp(14px,1.9vw,16px); color:#4b5563;">How quickly data travels from your computer out to the internet. This is the speed that matters for video calls, sending photos, cloud backups, and sharing screens.</p>
+</div>
+
+<div style="margin:0 0 14px; padding:18px 20px; background:#f8fafc; border-left:4px solid #f59e0b; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,0.05);">
+<p style="margin:0 0 6px; font-size:clamp(15px,2vw,17px); font-weight:700; color:#111827;">🌊 Bufferbloat</p>
+<p style="margin:0; font-size:clamp(14px,1.9vw,16px); color:#4b5563;">Shows whether your connection slows down and stutters when it is handling a heavy load. A connection can be very fast when idle and still feel terrible during a big download. Bufferbloat is the measurement that exposes that hidden problem.</p>
+</div>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">📥 Download and Setup</h2>
+
+<p style="margin:0 0 18px; font-size:clamp(15px,2vw,17px); color:#374151;">Visit this link to download the application.</p>
+
+<p style="margin:0 0 22px; text-align:center;">
+<a href="https://github.com/ThePudge21/velo/releases" style="display:inline-block; padding:17px 36px; font-size:clamp(15px,2.2vw,18px); font-weight:800; color:#ffffff; text-decoration:none; border-radius:999px; background:linear-gradient(135deg,#0ea5e9 0%,#14b8a6 100%); box-shadow:0 10px 24px rgba(14,165,233,0.36); letter-spacing:0.2px;">📦 Go to the Download Page</a>
+</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">The download page lists the available releases in plain, dated entries. The newest entry is at the top, so that is the one you want. Click the link in that entry and your browser will begin saving the file to your computer. Standard browser behavior applies: modern browsers on Windows usually keep the file in your Downloads folder and show it in a bar at the bottom of the window, so you can click it there when the save finishes. If nothing appears in the bar, open File Explorer and look in Downloads.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Saving the file does not change anything on your computer. It simply puts the program in a folder so you can run it whenever you want. You can keep it there permanently, or move it somewhere easier to find. Nothing about your internet connection is modified, and nothing is installed behind the scenes.</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">🖥️ Running Your First Test</h2>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Open velo the same way you open any other program on your computer. When it starts, the cockpit dashboard fills the window. You will see labeled readouts for latency, download, upload, and bufferbloat, arranged so that each measurement has its own space and its own live numbers. There is nothing to configure and no account to create.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Start the test and then let it work. A full run takes a short amount of time — typically under a minute on most connections — because velo measures each part of the connection in sequence. Keep the window open and try not to use the internet heavily while it runs. Watch the dashboard as it goes: numbers climb, settle, and then finalize. When the run finishes, every measurement is displayed together on one screen so you can read the complete picture without hunting through menus.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">If you want to test again later, simply run velo again. Since the layout is identical every time, comparing an old result with a new one is straightforward. Many people run velo once in the morning and once in the evening to see whether their connection behaves differently at busy times of day.</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">📊 Reading Your Results</h2>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Latency is expressed in milliseconds. A number in the single or low double digits generally feels responsive. If latency climbs into the hundreds, everything involving two-way communication will feel delayed, even if download speed looks great.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Download and upload speeds are reported as data rates. These are the numbers your internet provider advertises, so they are the easiest ones to compare against your plan. Keep in mind that advertised figures are often the best case, and real-world results can be lower for many ordinary reasons.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Bufferbloat is the one most people have never seen before. It describes how much your latency grows when the connection is carrying a heavy load. If latency stays low while the connection is busy, your connection stays smooth and calls stay clear. If latency rises sharply under load, you have found the reason your video calls break up whenever someone else in the house starts a download. That single insight is often worth more than any headline speed number.</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">💡 Tips for Accurate Results</h2>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">Close other programs that use the internet while you test. Streaming video, cloud storage sync, and game updates all compete for the same connection and will lower your numbers. If possible, test with a wired connection rather than Wi‑Fi, because wireless signal quality changes from room to room and can add noise to your results. Run the test more than once and look at the pattern rather than a single run. Finally, test at different times of day: internet providers share capacity, and evening results often differ from morning results.</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">❓ Frequently Asked Questions</h2>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;"><strong style="color:#111827;">Do I need to know any commands?</strong> No. velo is meant to be used by anyone. You open it, start the test, and read the dashboard.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;"><strong style="color:#111827;">Why is my result different from my provider's advertised speed?</strong> Advertised speeds are tested under ideal conditions. Your home has Wi‑Fi, other devices, and busy periods. A slightly lower number is normal and is not a sign that something is broken.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;"><strong style="color:#111827;">Is this safe to run?</strong> Yes. velo measures your connection and reports what it finds. It does not change your network settings or your computer's setup.</p>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;"><strong style="color:#111827;">Can I run it more than once?</strong> Absolutely. Running it regularly is the best way to spot changes, slow evenings, or a connection that is getting worse over time.</p>
+
+<h2 style="margin:36px 0 12px; font-size:clamp(20px,3.3vw,26px); color:#111827; font-weight:750; letter-spacing:-0.3px;">🆘 Getting Help</h2>
+
+<p style="margin:0 0 16px; font-size:clamp(15px,2vw,17px); color:#374151;">The same download page is the place to return to whenever you want a newer version or want to check what changed in an update. Bookmark it so it is easy to find later. If a result looks odd, run the test once more before drawing conclusions, and compare against a second run done a few minutes apart.</p>
+
+<p style="margin:0 0 4px; font-size:clamp(15px,2vw,17px); color:#374151;">Download page: <a href="https://github.com/ThePudge21/velo/releases" style="color:#4f46e5; font-weight:600; text-decoration:none; border-bottom:2px solid #c7d2fe;">https://github.com/ThePudge21/velo/releases</a></p>
+
+</main>
+
 </body>
 </html>
